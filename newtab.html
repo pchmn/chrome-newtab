@@ -69,7 +69,19 @@
       </div>
     </div>
 
-    <input id="theme-picker" type="color" value="#e8a87c" title="Couleur du thème" />
+    <div class="theme-panel">
+      <button id="theme-toggle" class="theme-pill" type="button" aria-label="Thème" aria-expanded="false"></button>
+
+      <div id="theme-popover" class="theme-popover hidden" role="dialog" aria-label="Thème">
+        <div class="theme-modes" role="radiogroup" aria-label="Mode">
+          <button type="button" class="theme-mode" data-mode="auto" role="radio">Auto</button>
+          <button type="button" class="theme-mode" data-mode="light" role="radio">Clair</button>
+          <button type="button" class="theme-mode" data-mode="dark" role="radio">Sombre</button>
+        </div>
+        <div id="theme-palettes" class="theme-palettes"></div>
+        <input id="theme-custom-input" type="color" value="#e8a87c" hidden />
+      </div>
+    </div>
 
     <script src="newtab.js"></script>
   </body>
