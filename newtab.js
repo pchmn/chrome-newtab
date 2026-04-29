@@ -66,6 +66,13 @@ function closeAllMenus(except) {
 document.addEventListener("click", () => closeAllMenus());
 
 let filterQuery = "";
+let dragSrcIndex = null;
+
+function clearDropIndicators() {
+  document
+    .querySelectorAll(".shortcut.drop-before, .shortcut.drop-after")
+    .forEach((el) => el.classList.remove("drop-before", "drop-after"));
+}
 
 function shortcutMatches(s, q) {
   if (!q) return true;
@@ -167,6 +174,52 @@ function render() {
 
     a.appendChild(kebab);
     a.appendChild(menu);
+
+    // Drag & drop reorder (désactivé pendant le filtrage)
+    if (!filterQuery) {
+      a.draggable = true;
+
+      a.addEventListener("dragstart", (e) => {
+        dragSrcIndex = idx;
+        a.classList.add("dragging");
+        e.dataTransfer.effectAllowed = "move";
+        e.dataTransfer.setData("text/plain", String(idx));
+        closeAllMenus();
+      });
+
+      a.addEventListener("dragend", () => {
+        a.classList.remove("dragging");
+        clearDropIndicators();
+        dragSrcIndex = null;
+      });
+
+      a.addEventListener("dragover", (e) => {
+        if (dragSrcIndex === null || dragSrcIndex === idx) return;
+        e.preventDefault();
+        e.dataTransfer.dropEffect = "move";
+        const rect = a.getBoundingClientRect();
+        const before = e.clientX - rect.left < rect.width / 2;
+        a.classList.toggle("drop-before", before);
+        a.classList.toggle("drop-after", !before);
+      });
+
+      a.addEventListener("dragleave", () => {
+        a.classList.remove("drop-before", "drop-after");
+      });
+
+      a.addEventListener("drop", (e) => {
+        e.preventDefault();
+        if (dragSrcIndex === null || dragSrcIndex === idx) return;
+        const rect = a.getBoundingClientRect();
+        const before = e.clientX - rect.left < rect.width / 2;
+        let target = idx + (before ? 0 : 1);
+        const [moved] = shortcuts.splice(dragSrcIndex, 1);
+        if (dragSrcIndex < target) target -= 1;
+        shortcuts.splice(target, 0, moved);
+        saveShortcuts(shortcuts);
+        render();
+      });
+    }
 
     grid.appendChild(a);
   });

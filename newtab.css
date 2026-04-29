@@ -309,6 +309,28 @@ main {
   box-shadow: 0 0 0 3px hsl(from var(--accent) h s l / 0.15);
 }
 
+.shortcut[draggable="true"] { cursor: grab; }
+.shortcut.dragging {
+  opacity: 0.4;
+  cursor: grabbing;
+}
+
+.shortcut.drop-before::before,
+.shortcut.drop-after::after {
+  content: "";
+  position: absolute;
+  top: 8%;
+  bottom: 8%;
+  width: 3px;
+  background: var(--accent);
+  border-radius: 2px;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.shortcut.drop-before::before { left: -8px; }
+.shortcut.drop-after::after { right: -8px; }
+
 .shortcut .icon {
   width: 40px;
   height: 40px;
