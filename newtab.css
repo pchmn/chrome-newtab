@@ -149,29 +149,75 @@ main {
   letter-spacing: 0.2em;
 }
 
-.edit-btn {
-  background: transparent;
-  border: 1px solid var(--line);
+.shortcut .kebab-btn {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-1);
+  border: 1px solid var(--line-strong);
   color: var(--fg-dim);
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.15em;
-  padding: 6px 14px;
-  border-radius: 3px;
+  border-radius: 50%;
   cursor: pointer;
-  transition: all 0.15s ease;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 14px;
+  line-height: 1;
+  padding: 0;
+  opacity: 0;
+  transition: opacity 0.15s ease, background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 
-.edit-btn:hover {
-  border-color: var(--accent);
-  color: var(--accent);
+.shortcut:hover .kebab-btn,
+.shortcut:focus-within .kebab-btn {
+  opacity: 1;
 }
 
-.edit-btn.active {
+.shortcut .kebab-btn:hover {
   background: var(--accent);
   color: var(--bg-0);
   border-color: var(--accent);
+}
+
+.shortcut .kebab-menu {
+  position: absolute;
+  top: 36px;
+  right: 6px;
+  background: var(--bg-1);
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  z-index: 10;
+  min-width: 130px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+.shortcut .kebab-menu.hidden { display: none; }
+
+.shortcut .kebab-item {
+  background: transparent;
+  border: none;
+  color: var(--fg);
+  text-align: left;
+  padding: 8px 12px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.shortcut .kebab-item:hover {
+  background: var(--bg-2, rgba(255, 255, 255, 0.05));
+}
+
+.shortcut .kebab-item.delete:hover {
+  background: #d4574a;
+  color: var(--bg-0);
 }
 
 .shortcuts {
@@ -266,53 +312,6 @@ main {
 .shortcut.add-new:hover .icon {
   color: var(--accent);
   border-color: var(--accent);
-}
-
-/* Edit mode */
-.shortcut .actions {
-  position: absolute;
-  top: 6px;
-  right: 6px;
-  display: none;
-  gap: 4px;
-}
-
-.editing .shortcut .actions { display: flex; }
-.editing .shortcut { animation: wiggle 0.4s ease; }
-
-.shortcut .action-btn {
-  width: 22px;
-  height: 22px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--bg-1);
-  border: 1px solid var(--line-strong);
-  color: var(--fg-dim);
-  border-radius: 50%;
-  cursor: pointer;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
-  line-height: 1;
-  padding: 0;
-  transition: all 0.15s ease;
-}
-
-.shortcut .action-btn:hover {
-  background: var(--accent);
-  color: var(--bg-0);
-  border-color: var(--accent);
-}
-
-.shortcut .action-btn.delete:hover {
-  background: #d4574a;
-  border-color: #d4574a;
-}
-
-@keyframes wiggle {
-  0%, 100% { transform: rotate(0); }
-  25% { transform: rotate(-0.5deg); }
-  75% { transform: rotate(0.5deg); }
 }
 
 /* ============ Modal ============ */

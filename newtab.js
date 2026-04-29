@@ -54,9 +54,16 @@ function getFaviconCandidates(url) {
    Render
    ============================================================ */
 let shortcuts = loadShortcuts();
-let editing = false;
 
 const grid = document.getElementById("shortcuts");
+
+function closeAllMenus(except) {
+  document.querySelectorAll(".kebab-menu").forEach((m) => {
+    if (m !== except) m.classList.add("hidden");
+  });
+}
+
+document.addEventListener("click", () => closeAllMenus());
 
 function render() {
   grid.innerHTML = "";
@@ -99,29 +106,35 @@ function render() {
     a.appendChild(icon);
     a.appendChild(name);
 
-    // Boutons d'édition
-    const actions = document.createElement("div");
-    actions.className = "actions";
+    // Menu kebab
+    const kebab = document.createElement("button");
+    kebab.className = "kebab-btn";
+    kebab.type = "button";
+    kebab.textContent = "⋮";
+    kebab.title = "Options";
 
-    const editBtn = document.createElement("button");
-    editBtn.className = "action-btn edit";
-    editBtn.type = "button";
-    editBtn.textContent = "✎";
-    editBtn.title = "Modifier";
-    editBtn.addEventListener("click", (e) => {
+    const menu = document.createElement("div");
+    menu.className = "kebab-menu hidden";
+
+    const editItem = document.createElement("button");
+    editItem.type = "button";
+    editItem.className = "kebab-item";
+    editItem.textContent = "Modifier";
+    editItem.addEventListener("click", (e) => {
       e.preventDefault();
       e.stopPropagation();
+      closeAllMenus();
       openModal(idx);
     });
 
-    const delBtn = document.createElement("button");
-    delBtn.className = "action-btn delete";
-    delBtn.type = "button";
-    delBtn.textContent = "×";
-    delBtn.title = "Supprimer";
-    delBtn.addEventListener("click", (e) => {
+    const delItem = document.createElement("button");
+    delItem.type = "button";
+    delItem.className = "kebab-item delete";
+    delItem.textContent = "Supprimer";
+    delItem.addEventListener("click", (e) => {
       e.preventDefault();
       e.stopPropagation();
+      closeAllMenus();
       if (confirm(`Supprimer "${s.name}" ?`)) {
         shortcuts.splice(idx, 1);
         saveShortcuts(shortcuts);
@@ -129,14 +142,19 @@ function render() {
       }
     });
 
-    actions.appendChild(editBtn);
-    actions.appendChild(delBtn);
-    a.appendChild(actions);
+    menu.appendChild(editItem);
+    menu.appendChild(delItem);
 
-    // Désactiver navigation en mode édition
-    a.addEventListener("click", (e) => {
-      if (editing) e.preventDefault();
+    kebab.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const wasOpen = !menu.classList.contains("hidden");
+      closeAllMenus();
+      if (!wasOpen) menu.classList.remove("hidden");
     });
+
+    a.appendChild(kebab);
+    a.appendChild(menu);
 
     grid.appendChild(a);
   });
@@ -218,17 +236,6 @@ document.addEventListener("keydown", (e) => {
     document.activeElement.tagName === "INPUT"
   )
     saveModal();
-});
-
-/* ============================================================
-   Edit toggle
-   ============================================================ */
-const editToggle = document.getElementById("edit-toggle");
-editToggle.addEventListener("click", () => {
-  editing = !editing;
-  document.body.classList.toggle("editing", editing);
-  editToggle.classList.toggle("active", editing);
-  editToggle.textContent = editing ? "Terminer" : "Modifier";
 });
 
 /* ============================================================
