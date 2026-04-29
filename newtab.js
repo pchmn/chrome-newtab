@@ -269,6 +269,28 @@ function updateTime() {
   );
 }
 
+/* ============================================================
+   Primary color
+   ============================================================ */
+const PRIMARY_KEY = "helium_newtab_primary";
+const themePicker = document.getElementById("theme-picker");
+
+function applyPrimary(color) {
+  document.documentElement.style.setProperty("--primary", color);
+}
+
+const savedPrimary = localStorage.getItem(PRIMARY_KEY);
+if (savedPrimary) {
+  applyPrimary(savedPrimary);
+  themePicker.value = savedPrimary;
+}
+
+themePicker.addEventListener("input", (e) => {
+  const color = e.target.value;
+  applyPrimary(color);
+  localStorage.setItem(PRIMARY_KEY, color);
+});
+
 updateTime();
 setInterval(updateTime, 1000 * 30);
 render();

@@ -2,18 +2,19 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
-  --bg-0: #1a1418;
-  --bg-1: #241a1f;
-  --bg-2: #2d2128;
-  --fg: #f4ece8;
-  --fg-dim: #a89992;
-  --fg-faint: #6b5e58;
-  --accent: #e8a87c;
-  --accent-2: #c38d6f;
-  --line: rgba(244, 236, 232, 0.08);
-  --line-strong: rgba(244, 236, 232, 0.15);
-  --card: rgba(255, 255, 255, 0.025);
-  --card-hover: rgba(255, 255, 255, 0.06);
+  --primary: #e8a87c;
+  --bg-0: hsl(from var(--primary) h calc(s * 0.5) 14%);
+  --bg-1: hsl(from var(--primary) h calc(s * 0.5) 19%);
+  --bg-2: hsl(from var(--primary) h calc(s * 0.5) 25%);
+  --fg: hsl(from var(--primary) h calc(s * 0.3) 94%);
+  --fg-dim: hsl(from var(--primary) h calc(s * 0.4) 68%);
+  --fg-faint: hsl(from var(--primary) h calc(s * 0.4) 42%);
+  --accent: var(--primary);
+  --accent-2: hsl(from var(--primary) h s calc(l * 0.75));
+  --line: hsl(from var(--primary) h calc(s * 0.5) 95% / 0.08);
+  --line-strong: hsl(from var(--primary) h calc(s * 0.5) 95% / 0.18);
+  --card: hsl(from var(--primary) h calc(s * 0.5) 95% / 0.025);
+  --card-hover: hsl(from var(--primary) h calc(s * 0.5) 95% / 0.07);
 }
 
 html, body {
@@ -30,8 +31,8 @@ html, body {
   position: fixed;
   inset: 0;
   background:
-    radial-gradient(ellipse 80% 50% at 20% 0%, rgba(232, 168, 124, 0.08), transparent 60%),
-    radial-gradient(ellipse 60% 40% at 80% 100%, rgba(195, 141, 111, 0.06), transparent 60%);
+    radial-gradient(ellipse 80% 50% at 20% 0%, hsl(from var(--primary) h s l / 0.08), transparent 60%),
+    radial-gradient(ellipse 60% 40% at 80% 100%, hsl(from var(--primary) h s calc(l * 0.85) / 0.06), transparent 60%);
   pointer-events: none;
   z-index: 0;
 }
@@ -105,7 +106,7 @@ main {
 .search:focus-within {
   background: var(--card-hover);
   border-color: var(--line-strong);
-  box-shadow: 0 0 0 4px rgba(232, 168, 124, 0.06);
+  box-shadow: 0 0 0 4px hsl(from var(--primary) h s l / 0.12);
 }
 
 .search-prefix {
@@ -418,6 +419,35 @@ main {
   border-color: var(--line-strong);
   color: var(--fg);
 }
+
+/* ============ Theme picker ============ */
+#theme-picker {
+  position: fixed;
+  bottom: 16px;
+  right: 16px;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  cursor: pointer;
+  background: var(--primary);
+  z-index: 100;
+  padding: 0;
+  opacity: 0.4;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+  -webkit-appearance: none;
+  appearance: none;
+  overflow: hidden;
+}
+
+#theme-picker:hover {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+#theme-picker::-webkit-color-swatch-wrapper { padding: 0; }
+#theme-picker::-webkit-color-swatch { border: none; border-radius: 50%; }
+#theme-picker::-moz-color-swatch { border: none; border-radius: 50%; }
 
 @keyframes fadeIn {
   from { opacity: 0; }
