@@ -23,7 +23,7 @@
   --shadow-pop: 0 12px 32px rgba(0, 0, 0, 0.45);
   --grain-opacity: 0.4;
   --grain-blend: overlay;
-  --shortcut-bg: hsl(from var(--primary) h calc(s * 0.5) 9%);
+  --shortcut-bg: hsl(from var(--primary) h calc(s * 0.5) 13%);
 }
 
 @media (prefers-color-scheme: light) {
@@ -46,7 +46,7 @@
     --shadow-pop: 0 12px 32px rgba(0, 0, 0, 0.15);
     --grain-opacity: 0.18;
     --grain-blend: multiply;
-    --shortcut-bg: hsl(from var(--primary) h calc(s * 0.3) 92%);
+    --shortcut-bg: hsl(from var(--primary) h calc(s * 0.3) 93%);
   }
 }
 
@@ -69,7 +69,7 @@
   --shadow-pop: 0 12px 32px rgba(0, 0, 0, 0.15);
   --grain-opacity: 0.18;
   --grain-blend: multiply;
-  --shortcut-bg: hsl(from var(--primary) h calc(s * 0.3) 92%);
+  --shortcut-bg: hsl(from var(--primary) h calc(s * 0.3) 93%);
 }
 
 html, body {
