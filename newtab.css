@@ -304,6 +304,11 @@ main {
   transform: translateY(-2px);
 }
 
+.shortcut.first-match {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px hsl(from var(--accent) h s l / 0.15);
+}
+
 .shortcut .icon {
   width: 40px;
   height: 40px;

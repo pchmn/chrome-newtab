@@ -65,12 +65,25 @@ function closeAllMenus(except) {
 
 document.addEventListener("click", () => closeAllMenus());
 
+let filterQuery = "";
+
+function shortcutMatches(s, q) {
+  if (!q) return true;
+  const ql = q.toLowerCase();
+  return s.name.toLowerCase().includes(ql) || s.url.toLowerCase().includes(ql);
+}
+
 function render() {
   grid.innerHTML = "";
 
-  shortcuts.forEach((s, idx) => {
+  const visible = shortcuts
+    .map((s, idx) => ({ s, idx }))
+    .filter(({ s }) => shortcutMatches(s, filterQuery));
+
+  visible.forEach(({ s, idx }, visIdx) => {
     const a = document.createElement("a");
     a.className = "shortcut";
+    if (filterQuery && visIdx === 0) a.classList.add("first-match");
     a.href = s.url;
 
     // Icône : favicon avec fallback sur initiale
@@ -158,14 +171,16 @@ function render() {
     grid.appendChild(a);
   });
 
-  // Tuile "Ajouter"
-  const addTile = document.createElement("button");
-  addTile.type = "button";
-  addTile.className = "shortcut add-new";
-  addTile.innerHTML =
-    '<div class="icon">+</div><span class="name">Ajouter</span>';
-  addTile.addEventListener("click", () => openModal(null));
-  grid.appendChild(addTile);
+  // Tuile "Ajouter" — masquée pendant le filtrage
+  if (!filterQuery) {
+    const addTile = document.createElement("button");
+    addTile.type = "button";
+    addTile.className = "shortcut add-new";
+    addTile.innerHTML =
+      '<div class="icon">+</div><span class="name">Ajouter</span>';
+    addTile.addEventListener("click", () => openModal(null));
+    grid.appendChild(addTile);
+  }
 }
 
 /* ============================================================
@@ -238,12 +253,28 @@ document.addEventListener("keydown", (e) => {
 });
 
 /* ============================================================
-   Search (Google par défaut)
+   Search / filter
    ============================================================ */
+const searchInput = document.getElementById("search-input");
+
+searchInput.addEventListener("input", (e) => {
+  filterQuery = e.target.value.trim();
+  render();
+});
+
 document.getElementById("search-form").addEventListener("submit", (e) => {
   e.preventDefault();
-  const q = document.getElementById("search-input").value.trim();
+  const q = searchInput.value.trim();
   if (!q) return;
+
+  // 1) si un raccourci correspond, on l'ouvre
+  const match = shortcuts.find((s) => shortcutMatches(s, q));
+  if (match) {
+    location.href = match.url;
+    return;
+  }
+
+  // 2) sinon, fallback URL ou Google
   const isUrl = /^(https?:\/\/|[\w-]+\.[\w.-]+)/i.test(q);
   if (isUrl) {
     location.href = q.startsWith("http") ? q : "https://" + q;
