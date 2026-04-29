@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "My New Tab",
+  "version": "1.1.0",
+  "description": "Page d'accueil personnalisée avec raccourcis illimités",
+  "chrome_url_overrides": {
+    "newtab": "newtab.html"
+  },
+  "permissions": ["favicon"],
+  "web_accessible_resources": [
+    {
+      "resources": ["_favicon/*"],
+      "matches": ["<all_urls>"],
+      "extension_ids": ["*"]
+    }
+  ]
+}
